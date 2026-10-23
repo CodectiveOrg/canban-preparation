@@ -2,15 +2,20 @@ import { type ReactNode } from "react";
 
 import { toast } from "react-toastify";
 
+import { getUserApi } from "@/api/user/get-user-api.ts";
+
 import ApiError from "@/components/ApiError/ApiError.tsx";
 import Avatar from "@/components/Avatar/Avatar.tsx";
 import Loading from "@/components/Loading/Loading.tsx";
 import SidebarItem from "@/components/Sidebar/components/SidebarItem/SidebarItem.tsx";
 
-import { useUser } from "@/hooks/useUser.ts";
+import { useApi } from "@/hooks/useApi.ts";
 
 export default function UserBadge(): ReactNode {
-  const { response, isLoading, isError, error } = useUser();
+  const { response, isLoading, isError, error } = useApi(
+    getUserApi,
+    "userupdate",
+  );
 
   if (isLoading) {
     return <Loading />;

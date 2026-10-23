@@ -2,10 +2,12 @@ import { type ReactNode } from "react";
 
 import { toast } from "react-toastify";
 
+import { getUserApi } from "@/api/user/get-user-api.ts";
+
 import ApiError from "@/components/ApiError/ApiError.tsx";
 import Loading from "@/components/Loading/Loading.tsx";
 
-import { useUser } from "@/hooks/useUser.ts";
+import { useApi } from "@/hooks/useApi.ts";
 
 import ChangePasswordForm from "@/pages/SettingsPage/components/ChangePasswordForm/ChangePasswordForm.tsx";
 import IdentitySettingsForm from "@/pages/SettingsPage/components/IdentitySettingsForm/IdentitySettingsForm.tsx";
@@ -14,7 +16,10 @@ import PictureSettingsForm from "@/pages/SettingsPage/components/PictureSettings
 import styles from "./SettingsPage.module.css";
 
 export default function SettingsPage(): ReactNode {
-  const { response, isLoading, isError, error } = useUser();
+  const { response, isLoading, isError, error } = useApi(
+    getUserApi,
+    "userupdate",
+  );
 
   if (isLoading) {
     return <Loading />;

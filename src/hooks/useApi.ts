@@ -1,14 +1,10 @@
 import { useEffect, useState } from "react";
 
-import { getUserApi } from "@/api/user/get-user-api.ts";
-
 import type {
   ErrorResponseDto,
   OkResponseDto,
   ResponseDto,
 } from "@/dto/response-dto.ts";
-
-import type { SafeUser } from "@/entities/user.ts";
 
 type LoadingResult = {
   response: null;
@@ -17,8 +13,8 @@ type LoadingResult = {
   error: null;
 };
 
-type OkResult = {
-  response: OkResponseDto<SafeUser>;
+type OkResult<TResult = void> = {
+  response: OkResponseDto<TResult>;
   isLoading: false;
   isError: false;
   error: null;
@@ -31,25 +27,33 @@ type ErrorResult = {
   error: ErrorResponseDto;
 };
 
-type Result = LoadingResult | OkResult | ErrorResult;
+type Result<TResult = void> = LoadingResult | OkResult<TResult> | ErrorResult;
 
-export function useUser(): Result {
-  const [response, setResponse] = useState<ResponseDto<SafeUser> | null>(null);
+export function useApi<TResult = void>(
+  api: () => Promise<ResponseDto<TResult>>,
+  eventType?: string,
+): Result<TResult> {
+  const [response, setResponse] = useState<ResponseDto<TResult> | null>(null);
 
   useEffect(() => {
-    const loadUser = (): void => {
-      getUserApi().then((response) => {
+    const callApi = (): void => {
+      api().then((response) => {
         setResponse(response);
       });
     };
 
-    window.addEventListener("userupdate", loadUser);
-    loadUser();
+    callApi();
+
+    if (eventType) {
+      window.addEventListener(eventType, callApi);
+    }
 
     return () => {
-      window.removeEventListener("userupdate", loadUser);
+      if (eventType) {
+        window.removeEventListener(eventType, callApi);
+      }
     };
-  }, []);
+  }, [api, eventType]);
 
   if (response === null) {
     return {
