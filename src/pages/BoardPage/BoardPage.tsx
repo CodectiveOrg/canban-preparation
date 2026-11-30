@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback } from "react";
+import { type ReactNode, useCallback, useEffect } from "react";
 
 import { useParams } from "react-router";
 
@@ -16,6 +16,8 @@ import NotFoundPage from "@/pages/NotFoundPage/NotFoundPage.tsx";
 
 import DndProvider from "@/providers/DndProvider/DndProvider.tsx";
 
+import { useDndStore } from "@/stores/dnd-store.ts";
+
 import styles from "./BoardPage.module.css";
 
 export default function BoardPage(): ReactNode {
@@ -27,6 +29,13 @@ export default function BoardPage(): ReactNode {
     "boardupdate",
   );
 
+  const board = useDndStore((state) => state.board);
+  const setBoard = useDndStore((state) => state.setBoard);
+
+  useEffect(() => {
+    setBoard(response?.result ?? null);
+  }, [response, setBoard]);
+
   if (isLoading) {
     return <Loading />;
   }
@@ -36,10 +45,12 @@ export default function BoardPage(): ReactNode {
     return <ApiError error={error.error} message={error.message} />;
   }
 
-  const board = response?.result;
+  if (!response.result) {
+    return <NotFoundPage />;
+  }
 
   if (!board) {
-    return <NotFoundPage />;
+    return <Loading />;
   }
 
   return (

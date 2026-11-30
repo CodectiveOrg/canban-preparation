@@ -11,33 +11,32 @@ import styles from "./ListItems.module.css";
 
 type Props = {
   presentational?: boolean;
-  listIndex: number;
+  listId: number;
   list: ListEntity;
 };
 
 export default function ListItems({
   presentational,
-  listIndex,
+  listId,
   list,
 }: Props): ReactNode {
   const { setNodeRef } = useDroppable({
-    id: list.id,
-    data: { isList: true, listIndex, list },
+    id: `list-${list.id}`,
+    data: { isList: true, listId, list },
   });
 
   return (
     <SortableContext
-      id={String(list.id)}
-      items={list.items.map((item) => item.id)}
+      id={list.id + ""}
+      items={list.items.map((item) => `item-${item.id}`)}
     >
       <ul ref={setNodeRef} className={styles["list-items"]}>
-        {list.items.map((item, itemIndex) => (
+        {list.items.map((item) => (
           <li key={item.id}>
             <ListItem
               presentational={presentational}
-              listIndex={listIndex}
-              listId={list.id}
-              itemIndex={itemIndex}
+              listId={listId}
+              itemId={item.id}
               item={item}
             />
           </li>

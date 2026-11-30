@@ -7,29 +7,27 @@ import clsx from "clsx";
 
 import IconButton from "@/components/IconButton/IconButton.tsx";
 
+import type { ItemEntity } from "@/entities/item.ts";
+
 import MingcuteEdit2Line from "@/icons/MingcuteEdit2Line.tsx";
 
 import ListItemModal from "@/modals/ListItemModal/ListItemModal.tsx";
 
 import { useModalStore } from "@/stores/modal-store.ts";
 
-import type { ItemEntity } from "@/entities/item.ts";
-
 import styles from "./ListItem.module.css";
 
 type Props = {
   presentational?: boolean;
-  listIndex: number;
   listId: number;
-  itemIndex: number;
+  itemId: number;
   item: ItemEntity;
 };
 
 export default function ListItem({
   presentational,
-  listIndex,
   listId,
-  itemIndex,
+  itemId,
   item,
 }: Props): ReactNode {
   const showModal = useModalStore((state) => state.showModal);
@@ -43,21 +41,17 @@ export default function ListItem({
     isDragging,
     over,
   } = useSortable({
-    id: item.id,
-    data: { isList: false, listIndex, listId, itemIndex, item },
+    id: `item-${item.id}`,
+    data: { isList: false, listId, itemId, item },
   });
 
-  const overListIndex = over?.data.current?.listIndex;
+  const overListId = over?.data.current?.listId;
 
   const handleEditButtonClick = (e: MouseEvent<HTMLButtonElement>): void => {
     e.stopPropagation();
 
     showModal(() => (
-      <ListItemModal
-        listId={listId}
-        itemId={item.id}
-        defaultValues={{ ...item, dueDate: item.dueDate ?? "" }}
-      />
+      <ListItemModal listId={listId} itemId={itemId} defaultValues={item} />
     ));
   };
 
@@ -72,7 +66,7 @@ export default function ListItem({
         style={{
           opacity: isDragging ? "0.5" : undefined,
           transform: CSS.Translate.toString(transform),
-          transition: listIndex === overListIndex ? transition : undefined,
+          transition: listId === overListId ? transition : undefined,
         }}
         {...listeners}
         {...attributes}

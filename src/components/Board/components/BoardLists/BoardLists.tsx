@@ -14,11 +14,14 @@ type Props = {
 
 export default function BoardLists({ lists }: Props): ReactNode {
   return (
-    <SortableContext id="board" items={lists.map((list) => list.id)}>
+    <SortableContext
+      id="board"
+      items={lists.map((list) => `list-${list.id}`)}
+    >
       <ul className={styles["board-lists"]}>
-        {lists.map((list, listIndex) => (
+        {lists.map((list) => (
           <li key={list.id}>
-            <List listIndex={listIndex} list={list} />
+            <List listId={list.id} list={list} />
           </li>
         ))}
       </ul>

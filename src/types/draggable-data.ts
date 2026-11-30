@@ -3,15 +3,14 @@ import type { ListEntity } from "@/entities/list.ts";
 
 type ListDraggableData = {
   isList: true;
-  listIndex: number;
+  listId: number;
   list: ListEntity;
 };
 
 type ListItemDraggableData = {
   isList: false;
-  listIndex: number;
   listId: number;
-  itemIndex: number;
+  itemId: number;
   item: ItemEntity;
 };
 

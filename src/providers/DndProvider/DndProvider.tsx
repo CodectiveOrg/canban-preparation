@@ -1,7 +1,5 @@
 import { type PropsWithChildren, type ReactNode, useState } from "react";
 
-import { useParams } from "react-router";
-
 import {
   DndContext,
   type DragEndEvent,
@@ -13,25 +11,24 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 
+import { moveItemApi } from "@/api/item/move-item-api.ts";
+import { moveListApi } from "@/api/list/move-list-api.ts";
+
 import List from "@/components/List/List.tsx";
 import ListItem from "@/components/ListItem/ListItem.tsx";
 
 import { detectCollision } from "@/providers/DndProvider/utils/collision-detection.ts";
 
-import { useKanbanStore } from "@/stores/kanban-store.ts";
+import { useDndStore } from "@/stores/dnd-store.ts";
 
 import type { DraggableData } from "@/types/draggable-data.ts";
 
 type Props = PropsWithChildren;
 
 export default function DndProvider({ children }: Props): ReactNode {
-  const { boardId } = useParams();
-  const numericBoardId =
-    boardId === undefined ? undefined : Number(boardId);
-
-  const moveList = useKanbanStore((state) => state.moveList);
-  const moveItem = useKanbanStore((state) => state.moveItem);
-  const moveItemBetweenLists = useKanbanStore(
+  const moveList = useDndStore((state) => state.moveList);
+  const moveItem = useDndStore((state) => state.moveItem);
+  const moveItemBetweenLists = useDndStore(
     (state) => state.moveItemBetweenLists,
   );
 
@@ -49,11 +46,9 @@ export default function DndProvider({ children }: Props): ReactNode {
     }
 
     moveItemBetweenLists(
-      numericBoardId,
-      e.active.data.current!.listIndex,
-      e.active.data.current!.itemIndex,
-      e.over.data.current!.listIndex,
-      e.over.data.current!.itemIndex,
+      e.active.data.current!.itemId,
+      e.over.data.current!.listId,
+      e.over.data.current!.itemId,
     );
   };
 
@@ -65,18 +60,20 @@ export default function DndProvider({ children }: Props): ReactNode {
     }
 
     if (e.active.data.current!.isList) {
-      moveList(
-        numericBoardId,
-        e.active.data.current!.listIndex,
-        e.over.data.current!.listIndex,
-      );
+      moveList(e.active.data.current!.listId, e.over.data.current!.listId);
+
+      moveListApi(e.active.data.current!.listId, {
+        overId: e.over.data.current!.listId,
+      }).then();
     } else {
-      moveItem(
-        numericBoardId,
-        e.active.data.current!.listIndex,
-        e.active.data.current!.itemIndex,
-        e.over.data.current!.itemIndex,
-      );
+      moveItem(e.active.data.current!.itemId, e.over.data.current!.itemId);
+
+      moveItemApi(
+        e.active.data.current!.itemId,
+        e.over.data.current!.isList
+          ? { overListId: e.over.data.current!.listId }
+          : { overItemId: e.over.data.current!.itemId },
+      ).then();
     }
   };
 
@@ -94,15 +91,14 @@ export default function DndProvider({ children }: Props): ReactNode {
           (activeData.isList ? (
             <List
               presentational
-              listIndex={activeData.listIndex}
+              listId={activeData.listId}
               list={activeData.list}
             />
           ) : (
             <ListItem
               presentational
-              listIndex={activeData.listIndex}
               listId={activeData.listId}
-              itemIndex={activeData.itemIndex}
+              itemId={activeData.itemId}
               item={activeData.item}
             />
           ))}

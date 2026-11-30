@@ -12,13 +12,13 @@ import styles from "./List.module.css";
 
 type Props = {
   presentational?: boolean;
-  listIndex: number;
+  listId: number;
   list: ListEntity;
 };
 
 export default function List({
   presentational,
-  listIndex,
+  listId,
   list,
 }: Props): ReactNode {
   const {
@@ -28,7 +28,10 @@ export default function List({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: list.id, data: { isList: true, listIndex, list } });
+  } = useSortable({
+    id: `list-${list.id}`,
+    data: { isList: true, listId: listId, list },
+  });
 
   return (
     <div
@@ -42,11 +45,7 @@ export default function List({
       {...attributes}
     >
       <ListHeader listId={list.id} list={list} listeners={listeners} />
-      <ListItems
-        presentational={presentational}
-        listIndex={listIndex}
-        list={list}
-      />
+      <ListItems presentational={presentational} listId={listId} list={list} />
     </div>
   );
 }
