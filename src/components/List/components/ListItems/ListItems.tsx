@@ -36,6 +36,7 @@ export default function ListItems({
             <ListItem
               presentational={presentational}
               listIndex={listIndex}
+              listId={list.id}
               itemIndex={itemIndex}
               item={item}
             />

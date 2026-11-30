@@ -9,17 +9,18 @@ export type BoardsSlice = {
   boards: BoardEntity[];
   createBoard: (board: Omit<BoardEntity, "id" | "lists">) => void;
   editBoard: (
-    boardId: string | number | undefined,
+    boardId: number | undefined,
     board: Partial<BoardEntity>,
   ) => void;
-  removeBoard: (boardId: string | number | undefined) => void;
+  removeBoard: (boardId: number | undefined) => void;
 };
 
 export const createBoardsSlice: KanbanStateCreator<BoardsSlice> = (set) => ({
   boards: boardsData,
   createBoard: (board) =>
     set((state) => {
-      const id = globalThis.crypto.randomUUID();
+      const id =
+        state.boards.reduce((max, board) => Math.max(max, board.id), 0) + 1;
       state.boards.push({ id, lists: [], ...board });
     }),
   editBoard: (boardId, board) =>

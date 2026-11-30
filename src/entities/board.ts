@@ -1,7 +1,7 @@
 import type { ListEntity } from "@/entities/list.ts";
 
 export type BoardEntity = {
-  id: string | number;
+  id: number;
   title: string;
   description: string;
   color: BoardColor;

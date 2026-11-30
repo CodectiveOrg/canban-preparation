@@ -6,7 +6,7 @@ import type { BoardEntity } from "@/entities/board.ts";
 
 export function withBoardIndex(
   state: WritableDraft<KanbanState>,
-  boardId: string | number | undefined,
+  boardId: number | undefined,
   callback: (boardIndex: number) => void,
 ): void {
   const boardIndex = state.boards.findIndex((board) => board.id === boardId);
@@ -20,7 +20,7 @@ export function withBoardIndex(
 
 export function withBoard(
   state: WritableDraft<KanbanState>,
-  boardId: string | number | undefined,
+  boardId: number | undefined,
   callback: (board: BoardEntity) => void,
 ): void {
   withBoardIndex(state, boardId, (boardIndex) => {

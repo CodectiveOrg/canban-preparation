@@ -11,7 +11,7 @@ import type { BoardColor } from "@/entities/board.ts";
 import styles from "./SidebarItem.module.css";
 
 type Props = {
-  id: string;
+  id: string | number;
   href?: string;
   ignoreActiveState?: boolean;
   title: ReactNode;

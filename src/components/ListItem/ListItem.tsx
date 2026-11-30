@@ -20,6 +20,7 @@ import styles from "./ListItem.module.css";
 type Props = {
   presentational?: boolean;
   listIndex: number;
+  listId: number;
   itemIndex: number;
   item: ItemEntity;
 };
@@ -27,6 +28,7 @@ type Props = {
 export default function ListItem({
   presentational,
   listIndex,
+  listId,
   itemIndex,
   item,
 }: Props): ReactNode {
@@ -42,7 +44,7 @@ export default function ListItem({
     over,
   } = useSortable({
     id: item.id,
-    data: { isList: false, listIndex, itemIndex, item },
+    data: { isList: false, listIndex, listId, itemIndex, item },
   });
 
   const overListIndex = over?.data.current?.listIndex;
@@ -52,8 +54,8 @@ export default function ListItem({
 
     showModal(() => (
       <ListItemModal
-        listIndex={listIndex}
-        itemIndex={itemIndex}
+        listId={listId}
+        itemId={item.id}
         defaultValues={{ ...item, dueDate: item.dueDate ?? "" }}
       />
     ));

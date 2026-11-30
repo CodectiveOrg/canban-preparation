@@ -1,5 +1,5 @@
 export type ItemEntity = {
-  id: string | number;
+  id: number;
   title: string;
   description: string;
   dueDate: string | null;

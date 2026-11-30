@@ -1,16 +1,23 @@
 import { type ComponentProps, type ReactNode } from "react";
 
+import { toast } from "react-toastify";
+
 import clsx from "clsx";
 
+import { getAllBoardsApi } from "@/api/board/get-all-boards-api.ts";
+
+import ApiError from "@/components/ApiError/ApiError.tsx";
 import Initials from "@/components/Initials/Initials.tsx";
+import Loading from "@/components/Loading/Loading.tsx";
 import SidebarItem from "@/components/Sidebar/components/SidebarItem/SidebarItem.tsx";
 import ThemeSwitch from "@/components/Sidebar/components/ThemeSwitch/ThemeSwitch.tsx";
+
+import { useApi } from "@/hooks/useApi.ts";
 
 import MingcuteHome7Line from "@/icons/MingcuteHome7Line.tsx";
 import MingcuteMoonStarsLine from "@/icons/MingcuteMoonStarsLine.tsx";
 import MingcuteSettings5Line from "@/icons/MingcuteSettings5Line.tsx";
 
-import { useKanbanStore } from "@/stores/kanban-store.ts";
 import { useSidebarStore } from "@/stores/sidebar-store.ts";
 import { useThemeStore } from "@/stores/theme-store.ts";
 
@@ -22,9 +29,22 @@ type SidebarGroup = {
 };
 
 export default function SidebarGroups(): ReactNode {
-  const boards = useKanbanStore((state) => state.boards);
   const isCollapsed = useSidebarStore((state) => state.isCollapsed);
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
+
+  const { response, isLoading, isError, error } = useApi(
+    getAllBoardsApi,
+    "boardupdate",
+  );
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
+  if (isError) {
+    toast.error(error.message, { toastId: "get-all-boards-api-error" });
+    return <ApiError error={error.error} message={error.message} />;
+  }
 
   const groups: SidebarGroup[] = [
     {
@@ -59,8 +79,8 @@ export default function SidebarGroups(): ReactNode {
     },
     {
       title: "Boards",
-      items: boards.map((board) => ({
-        id: String(board.id),
+      items: response.result.map((board) => ({
+        id: board.id,
         href: `/board/${board.id}`,
         title: board.title,
         color: board.color,

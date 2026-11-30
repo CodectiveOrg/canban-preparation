@@ -10,6 +10,7 @@ type ListDraggableData = {
 type ListItemDraggableData = {
   isList: false;
   listIndex: number;
+  listId: number;
   itemIndex: number;
   item: ItemEntity;
 };

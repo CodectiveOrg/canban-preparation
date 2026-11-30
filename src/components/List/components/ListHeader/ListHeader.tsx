@@ -18,24 +18,24 @@ import type { ListEntity } from "@/entities/list.ts";
 import styles from "./ListHeader.module.css";
 
 type Props = {
-  listIndex: number;
+  listId: number;
   list: ListEntity;
   listeners?: SyntheticListenerMap;
 };
 
 export default function ListHeader({
-  listIndex,
+  listId,
   list,
   listeners,
 }: Props): ReactNode {
   const showModal = useModalStore((state) => state.showModal);
 
   const handleEditListButtonClick = (): void => {
-    showModal(() => <ListModal listIndex={listIndex} defaultValues={list} />);
+    showModal(() => <ListModal listId={listId} defaultValues={list} />);
   };
 
   const handleCreateListItemButtonClick = (): void => {
-    showModal(() => <ListItemModal listIndex={listIndex} />);
+    showModal(() => <ListItemModal listId={listId} />);
   };
 
   return (

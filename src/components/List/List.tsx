@@ -41,7 +41,7 @@ export default function List({
       }}
       {...attributes}
     >
-      <ListHeader listIndex={listIndex} list={list} listeners={listeners} />
+      <ListHeader listId={list.id} list={list} listeners={listeners} />
       <ListItems
         presentational={presentational}
         listIndex={listIndex}

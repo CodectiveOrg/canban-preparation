@@ -5,17 +5,17 @@ import type { ListEntity } from "@/entities/list.ts";
 
 export type ListsSlice = {
   createList: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     list: Omit<ListEntity, "id" | "items">,
   ) => void;
   editList: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     listIndex: number,
     list: Partial<ListEntity>,
   ) => void;
-  removeList: (boardId: string | undefined, listIndex: number) => void;
+  removeList: (boardId: number | undefined, listIndex: number) => void;
   moveList: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     activeListIndex: number,
     overListIndex: number,
   ) => void;
@@ -25,7 +25,8 @@ export const createListsSlice: KanbanStateCreator<ListsSlice> = (set) => ({
   createList: (boardId, list) =>
     set((state) =>
       withBoard(state, boardId, (board) => {
-        const id = globalThis.crypto.randomUUID();
+        const id =
+          board.lists.reduce((max, list) => Math.max(max, list.id), 0) + 1;
         board.lists.push({ id, items: [], ...list });
       }),
     ),

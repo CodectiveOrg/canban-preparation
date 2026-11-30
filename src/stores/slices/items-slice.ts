@@ -7,29 +7,29 @@ import type { ItemEntity } from "@/entities/item.ts";
 
 export type ItemsSlice = {
   createItem: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     listIndex: number,
     item: Omit<ItemEntity, "id">,
   ) => void;
   editItem: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     listIndex: number,
     itemIndex: number,
     item: Partial<ItemEntity>,
   ) => void;
   removeItem: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     listIndex: number,
     itemIndex: number,
   ) => void;
   moveItem: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     activeListIndex: number,
     activeItemIndex: number,
     overItemIndex: number,
   ) => void;
   moveItemBetweenLists: (
-    boardId: string | undefined,
+    boardId: number | undefined,
     activeListIndex: number,
     activeItemIndex: number,
     overListIndex: number,
@@ -42,7 +42,8 @@ export const createItemsSlice: KanbanStateCreator<ItemsSlice> = (set) => ({
     set((state) => {
       withBoard(state, boardId, (board) => {
         const list = board.lists[listIndex];
-        const id = globalThis.crypto.randomUUID();
+        const id =
+          list.items.reduce((max, item) => Math.max(max, item.id), 0) + 1;
         list.items.push({ id, ...item });
       });
     }),

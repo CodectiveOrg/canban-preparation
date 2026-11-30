@@ -26,6 +26,8 @@ type Props = PropsWithChildren;
 
 export default function DndProvider({ children }: Props): ReactNode {
   const { boardId } = useParams();
+  const numericBoardId =
+    boardId === undefined ? undefined : Number(boardId);
 
   const moveList = useKanbanStore((state) => state.moveList);
   const moveItem = useKanbanStore((state) => state.moveItem);
@@ -47,7 +49,7 @@ export default function DndProvider({ children }: Props): ReactNode {
     }
 
     moveItemBetweenLists(
-      boardId,
+      numericBoardId,
       e.active.data.current!.listIndex,
       e.active.data.current!.itemIndex,
       e.over.data.current!.listIndex,
@@ -64,13 +66,13 @@ export default function DndProvider({ children }: Props): ReactNode {
 
     if (e.active.data.current!.isList) {
       moveList(
-        boardId,
+        numericBoardId,
         e.active.data.current!.listIndex,
         e.over.data.current!.listIndex,
       );
     } else {
       moveItem(
-        boardId,
+        numericBoardId,
         e.active.data.current!.listIndex,
         e.active.data.current!.itemIndex,
         e.over.data.current!.itemIndex,
@@ -99,6 +101,7 @@ export default function DndProvider({ children }: Props): ReactNode {
             <ListItem
               presentational
               listIndex={activeData.listIndex}
+              listId={activeData.listId}
               itemIndex={activeData.itemIndex}
               item={activeData.item}
             />

@@ -2,11 +2,13 @@ import { type ReactNode } from "react";
 
 import { useNavigate } from "react-router";
 
-import { toast } from "react-toastify";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
+
+import { createBoardApi } from "@/api/board/create-board-api.ts";
+import { removeBoardApi } from "@/api/board/remove-board-api.ts";
+import { updateBoardApi } from "@/api/board/update-board-api.ts";
 
 import ColorInput from "@/components/ColorInput/ColorInput.tsx";
 import TextArea from "@/components/TextArea/TextArea.tsx";
@@ -16,13 +18,14 @@ import FormModal from "@/modals/FormModal/FormModal.tsx";
 
 import { BoardSchema } from "@/schemas/board-schema.ts";
 
-import { useKanbanStore } from "@/stores/kanban-store.ts";
 import { useModalStore } from "@/stores/modal-store.ts";
+
+import { mutateWithToast } from "@/utils/mutate-utils.ts";
 
 type Values = z.infer<typeof BoardSchema>;
 
 type Props = {
-  boardId?: string | number;
+  boardId?: number;
   defaultValues?: Values;
 };
 
@@ -30,10 +33,6 @@ export default function BoardModal({
   boardId,
   defaultValues,
 }: Props): ReactNode {
-  const createBoard = useKanbanStore((state) => state.createBoard);
-  const editBoard = useKanbanStore((state) => state.editBoard);
-  const removeBoard = useKanbanStore((state) => state.removeBoard);
-
   const closeModal = useModalStore((state) => state.closeModal);
 
   const navigate = useNavigate();
@@ -54,24 +53,22 @@ export default function BoardModal({
       return;
     }
 
-    removeBoard(boardId);
-    toast.success("Board removed successfully.");
-
-    closeModal();
-
-    navigate("/");
+    mutateWithToast(() => removeBoardApi(boardId)).then(() => {
+      closeModal();
+      navigate("/");
+    });
   };
 
   const handleFormSubmit = (values: Values): void => {
     if (boardId !== undefined) {
-      editBoard(boardId, values);
-      toast.success("Board edited successfully.");
+      mutateWithToast(() => updateBoardApi(boardId, values)).then(() => {
+        closeModal();
+      });
     } else {
-      createBoard(values);
-      toast.success("Board created successfully.");
+      mutateWithToast(() => createBoardApi(values)).then(() => {
+        closeModal();
+      });
     }
-
-    closeModal();
   };
 
   return (

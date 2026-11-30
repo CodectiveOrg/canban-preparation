@@ -2,37 +2,34 @@ import { type ReactNode } from "react";
 
 import { useParams } from "react-router";
 
-import { toast } from "react-toastify";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { createListApi } from "@/api/list/create-list-api.ts";
+import { removeListApi } from "@/api/list/remove-list-api.ts";
+import { updateListApi } from "@/api/list/update-list-api.ts";
+
+import TextArea from "@/components/TextArea/TextArea.tsx";
 import TextInput from "@/components/TextInput/TextInput.tsx";
 
 import FormModal from "@/modals/FormModal/FormModal.tsx";
 
 import { ListSchema } from "@/schemas/list-schema.ts";
 
-import { useKanbanStore } from "@/stores/kanban-store.ts";
 import { useModalStore } from "@/stores/modal-store.ts";
+
+import { mutateWithToast } from "@/utils/mutate-utils.ts";
 
 type Values = z.infer<typeof ListSchema>;
 
 type Props = {
-  listIndex?: number;
+  listId?: number;
   defaultValues?: Values;
 };
 
-export default function ListModal({
-  listIndex,
-  defaultValues,
-}: Props): ReactNode {
+export default function ListModal({ listId, defaultValues }: Props): ReactNode {
   const { boardId } = useParams();
-
-  const createList = useKanbanStore((state) => state.createList);
-  const editList = useKanbanStore((state) => state.editList);
-  const removeList = useKanbanStore((state) => state.removeList);
 
   const closeModal = useModalStore((state) => state.closeModal);
 
@@ -47,35 +44,34 @@ export default function ListModal({
   });
 
   const handleRemoveButtonClick = (): void => {
-    if (listIndex === undefined) {
+    if (listId === undefined) {
       return;
     }
 
-    removeList(boardId, listIndex);
-    toast.success("List removed successfully.");
-
-    closeModal();
+    mutateWithToast(() => removeListApi(listId)).then(() => {
+      closeModal();
+    });
   };
 
   const handleFormSubmit = (values: Values): void => {
-    if (listIndex !== undefined) {
-      editList(boardId, listIndex, values);
-      toast.success("List edited successfully.");
+    if (listId !== undefined) {
+      mutateWithToast(() => updateListApi(listId, values)).then(() => {
+        closeModal();
+      });
     } else {
-      createList(boardId, values);
-      toast.success("List created successfully.");
+      mutateWithToast(() => createListApi(+boardId!, values)).then(() => {
+        closeModal();
+      });
     }
-
-    closeModal();
   };
 
   return (
     <FormModal
       heading={
-        listIndex !== undefined ? "Edit Existing List" : "Create a New List"
+        listId !== undefined ? "Edit Existing List" : "Create a New List"
       }
       onClose={() => reset()}
-      onRemove={listIndex !== undefined && handleRemoveButtonClick}
+      onRemove={listId !== undefined && handleRemoveButtonClick}
       onSubmit={handleSubmit(handleFormSubmit)}
     >
       <TextInput
@@ -83,6 +79,11 @@ export default function ListModal({
         label="Title"
         type="text"
         error={errors.title?.message}
+      />
+      <TextArea
+        {...register("description")}
+        label="Description"
+        error={errors.description?.message}
       />
     </FormModal>
   );

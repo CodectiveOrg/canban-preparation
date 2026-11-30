@@ -1,12 +1,12 @@
 import { type ReactNode } from "react";
 
-import { useParams } from "react-router";
-
-import { toast } from "react-toastify";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+
+import { createItemApi } from "@/api/item/create-item-api.ts";
+import { removeItemApi } from "@/api/item/remove-item-api.ts";
+import { updateItemApi } from "@/api/item/update-item-api.ts";
 
 import TextArea from "@/components/TextArea/TextArea.tsx";
 import TextInput from "@/components/TextInput/TextInput.tsx";
@@ -15,28 +15,23 @@ import FormModal from "@/modals/FormModal/FormModal.tsx";
 
 import { ListItemSchema } from "@/schemas/list-item-schema.ts";
 
-import { useKanbanStore } from "@/stores/kanban-store.ts";
 import { useModalStore } from "@/stores/modal-store.ts";
+
+import { mutateWithToast } from "@/utils/mutate-utils.ts";
 
 type Values = z.infer<typeof ListItemSchema>;
 
 type Props = {
-  listIndex: number;
-  itemIndex?: number;
+  listId: number;
+  itemId?: number;
   defaultValues?: Values;
 };
 
 export default function ListItemModal({
-  listIndex,
-  itemIndex,
+  listId,
+  itemId,
   defaultValues,
 }: Props): ReactNode {
-  const { boardId } = useParams();
-
-  const createItem = useKanbanStore((state) => state.createItem);
-  const editItem = useKanbanStore((state) => state.editItem);
-  const removeItem = useKanbanStore((state) => state.removeItem);
-
   const closeModal = useModalStore((state) => state.closeModal);
 
   const {
@@ -50,35 +45,32 @@ export default function ListItemModal({
   });
 
   const handleRemoveButtonClick = (): void => {
-    if (itemIndex === undefined) {
+    if (itemId === undefined) {
       return;
     }
 
-    removeItem(boardId, listIndex, itemIndex);
-    toast.success("Item removed successfully.");
-
-    closeModal();
+    mutateWithToast(() => removeItemApi(itemId)).then(() => {
+      closeModal();
+    });
   };
 
   const handleFormSubmit = (values: Values): void => {
-    if (itemIndex !== undefined) {
-      editItem(boardId, listIndex, itemIndex, values);
-      toast.success("Item edited successfully.");
+    if (itemId !== undefined) {
+      mutateWithToast(() => updateItemApi(itemId, values)).then(() => {
+        closeModal();
+      });
     } else {
-      createItem(boardId, listIndex, values);
-      toast.success("Item created successfully.");
+      mutateWithToast(() => createItemApi(listId, values)).then(() => {
+        closeModal();
+      });
     }
-
-    closeModal();
   };
 
   return (
     <FormModal
-      heading={
-        itemIndex !== undefined ? `Edit Exising Item` : "Create a New Item"
-      }
+      heading={itemId !== undefined ? `Edit Exising Item` : "Create a New Item"}
       onClose={() => reset()}
-      onRemove={itemIndex !== undefined && handleRemoveButtonClick}
+      onRemove={itemId !== undefined && handleRemoveButtonClick}
       onSubmit={handleSubmit(handleFormSubmit)}
     >
       <TextInput
