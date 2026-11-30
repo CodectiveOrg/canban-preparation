@@ -10,12 +10,12 @@ import ListModal from "@/modals/ListModal/ListModal.tsx";
 
 import { useModalStore } from "@/stores/modal-store.ts";
 
-import type { BoardType } from "@/types/board.ts";
+import type { BoardEntity } from "@/entities/board.ts";
 
 import styles from "./BoardToolbar.module.css";
 
 type Props = {
-  board: BoardType;
+  board: BoardEntity;
 };
 
 export default function BoardToolbar({ board }: Props): ReactNode {

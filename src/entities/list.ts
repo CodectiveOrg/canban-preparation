@@ -1,8 +1,8 @@
 import type { ItemEntity } from "@/entities/item.ts";
 
 export type ListEntity = {
-  id: number;
+  id: string | number;
   title: string;
-  description: string;
+  description?: string;
   items: ItemEntity[];
 };

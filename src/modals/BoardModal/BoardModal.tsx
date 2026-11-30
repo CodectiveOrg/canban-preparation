@@ -22,7 +22,7 @@ import { useModalStore } from "@/stores/modal-store.ts";
 type Values = z.infer<typeof BoardSchema>;
 
 type Props = {
-  boardId?: string;
+  boardId?: string | number;
   defaultValues?: Values;
 };
 

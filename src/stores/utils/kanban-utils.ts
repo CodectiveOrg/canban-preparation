@@ -2,11 +2,11 @@ import type { WritableDraft } from "immer";
 
 import type { KanbanState } from "@/stores/kanban-store.ts";
 
-import type { BoardType } from "@/types/board.ts";
+import type { BoardEntity } from "@/entities/board.ts";
 
 export function withBoardIndex(
   state: WritableDraft<KanbanState>,
-  boardId: string | undefined,
+  boardId: string | number | undefined,
   callback: (boardIndex: number) => void,
 ): void {
   const boardIndex = state.boards.findIndex((board) => board.id === boardId);
@@ -20,8 +20,8 @@ export function withBoardIndex(
 
 export function withBoard(
   state: WritableDraft<KanbanState>,
-  boardId: string | undefined,
-  callback: (board: BoardType) => void,
+  boardId: string | number | undefined,
+  callback: (board: BoardEntity) => void,
 ): void {
   withBoardIndex(state, boardId, (boardIndex) => {
     callback(state.boards[boardIndex]);

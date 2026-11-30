@@ -5,14 +5,14 @@ import { SortableContext } from "@dnd-kit/sortable";
 
 import ListItem from "@/components/ListItem/ListItem.tsx";
 
-import type { ListType } from "@/types/list.ts";
+import type { ListEntity } from "@/entities/list.ts";
 
 import styles from "./ListItems.module.css";
 
 type Props = {
   presentational?: boolean;
   listIndex: number;
-  list: ListType;
+  list: ListEntity;
 };
 
 export default function ListItems({
@@ -26,7 +26,10 @@ export default function ListItems({
   });
 
   return (
-    <SortableContext id={list.id} items={list.items.map((item) => item.id)}>
+    <SortableContext
+      id={String(list.id)}
+      items={list.items.map((item) => item.id)}
+    >
       <ul ref={setNodeRef} className={styles["list-items"]}>
         {list.items.map((item, itemIndex) => (
           <li key={item.id}>

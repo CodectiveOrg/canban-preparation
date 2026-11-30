@@ -4,12 +4,12 @@ import { SortableContext } from "@dnd-kit/sortable";
 
 import List from "@/components/List/List.tsx";
 
-import type { ListType } from "@/types/list.ts";
+import type { ListEntity } from "@/entities/list.ts";
 
 import styles from "./BoardLists.module.css";
 
 type Props = {
-  lists: ListType[];
+  lists: ListEntity[];
 };
 
 export default function BoardLists({ lists }: Props): ReactNode {

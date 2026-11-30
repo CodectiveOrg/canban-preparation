@@ -3,13 +3,16 @@ import { boardsData } from "@/data/boards-data.ts";
 import type { KanbanStateCreator } from "@/stores/kanban-store.ts";
 import { withBoardIndex } from "@/stores/utils/kanban-utils.ts";
 
-import type { BoardType } from "@/types/board.ts";
+import type { BoardEntity } from "@/entities/board.ts";
 
 export type BoardsSlice = {
-  boards: BoardType[];
-  createBoard: (board: Omit<BoardType, "id" | "lists">) => void;
-  editBoard: (boardId: string | undefined, board: Partial<BoardType>) => void;
-  removeBoard: (boardId: string | undefined) => void;
+  boards: BoardEntity[];
+  createBoard: (board: Omit<BoardEntity, "id" | "lists">) => void;
+  editBoard: (
+    boardId: string | number | undefined,
+    board: Partial<BoardEntity>,
+  ) => void;
+  removeBoard: (boardId: string | number | undefined) => void;
 };
 
 export const createBoardsSlice: KanbanStateCreator<BoardsSlice> = (set) => ({

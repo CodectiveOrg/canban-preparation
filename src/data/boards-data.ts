@@ -1,6 +1,6 @@
-import type { BoardType } from "@/types/board.ts";
+import type { BoardEntity } from "@/entities/board.ts";
 
-export const boardsData: BoardType[] = [
+export const boardsData: BoardEntity[] = [
   {
     id: "board-1",
     title: "Sprint Tasks",

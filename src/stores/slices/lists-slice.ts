@@ -1,17 +1,17 @@
 import type { KanbanStateCreator } from "@/stores/kanban-store.ts";
 import { withBoard } from "@/stores/utils/kanban-utils.ts";
 
-import type { ListType } from "@/types/list.ts";
+import type { ListEntity } from "@/entities/list.ts";
 
 export type ListsSlice = {
   createList: (
     boardId: string | undefined,
-    list: Omit<ListType, "id" | "items">,
+    list: Omit<ListEntity, "id" | "items">,
   ) => void;
   editList: (
     boardId: string | undefined,
     listIndex: number,
-    list: Partial<ListType>,
+    list: Partial<ListEntity>,
   ) => void;
   removeList: (boardId: string | undefined, listIndex: number) => void;
   moveList: (

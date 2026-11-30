@@ -3,19 +3,19 @@ import { arrayMove } from "@dnd-kit/sortable";
 import type { KanbanStateCreator } from "@/stores/kanban-store.ts";
 import { withBoard } from "@/stores/utils/kanban-utils.ts";
 
-import type { ListItemType } from "@/types/list-item.ts";
+import type { ItemEntity } from "@/entities/item.ts";
 
 export type ItemsSlice = {
   createItem: (
     boardId: string | undefined,
     listIndex: number,
-    item: Omit<ListItemType, "id">,
+    item: Omit<ItemEntity, "id">,
   ) => void;
   editItem: (
     boardId: string | undefined,
     listIndex: number,
     itemIndex: number,
-    item: Partial<ListItemType>,
+    item: Partial<ItemEntity>,
   ) => void;
   removeItem: (
     boardId: string | undefined,

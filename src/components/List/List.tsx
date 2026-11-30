@@ -6,14 +6,14 @@ import { CSS } from "@dnd-kit/utilities";
 import ListHeader from "@/components/List/components/ListHeader/ListHeader.tsx";
 import ListItems from "@/components/List/components/ListItems/ListItems.tsx";
 
-import type { ListType } from "@/types/list.ts";
+import type { ListEntity } from "@/entities/list.ts";
 
 import styles from "./List.module.css";
 
 type Props = {
   presentational?: boolean;
   listIndex: number;
-  list: ListType;
+  list: ListEntity;
 };
 
 export default function List({

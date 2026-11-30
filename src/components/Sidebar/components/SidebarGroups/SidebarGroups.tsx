@@ -60,7 +60,7 @@ export default function SidebarGroups(): ReactNode {
     {
       title: "Boards",
       items: boards.map((board) => ({
-        id: board.id,
+        id: String(board.id),
         href: `/board/${board.id}`,
         title: board.title,
         color: board.color,

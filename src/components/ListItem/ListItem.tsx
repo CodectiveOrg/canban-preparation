@@ -13,7 +13,7 @@ import ListItemModal from "@/modals/ListItemModal/ListItemModal.tsx";
 
 import { useModalStore } from "@/stores/modal-store.ts";
 
-import type { ListItemType } from "@/types/list-item.ts";
+import type { ItemEntity } from "@/entities/item.ts";
 
 import styles from "./ListItem.module.css";
 
@@ -21,7 +21,7 @@ type Props = {
   presentational?: boolean;
   listIndex: number;
   itemIndex: number;
-  item: ListItemType;
+  item: ItemEntity;
 };
 
 export default function ListItem({
@@ -54,7 +54,7 @@ export default function ListItem({
       <ListItemModal
         listIndex={listIndex}
         itemIndex={itemIndex}
-        defaultValues={item}
+        defaultValues={{ ...item, dueDate: item.dueDate ?? "" }}
       />
     ));
   };

@@ -13,13 +13,13 @@ import ListModal from "@/modals/ListModal/ListModal.tsx";
 
 import { useModalStore } from "@/stores/modal-store.ts";
 
-import type { ListType } from "@/types/list.ts";
+import type { ListEntity } from "@/entities/list.ts";
 
 import styles from "./ListHeader.module.css";
 
 type Props = {
   listIndex: number;
-  list: ListType;
+  list: ListEntity;
   listeners?: SyntheticListenerMap;
 };
 

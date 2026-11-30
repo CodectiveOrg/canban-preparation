@@ -1,17 +1,17 @@
-import type { ListItemType } from "@/types/list-item.ts";
-import type { ListType } from "@/types/list.ts";
+import type { ItemEntity } from "@/entities/item.ts";
+import type { ListEntity } from "@/entities/list.ts";
 
 type ListDraggableData = {
   isList: true;
   listIndex: number;
-  list: ListType;
+  list: ListEntity;
 };
 
 type ListItemDraggableData = {
   isList: false;
   listIndex: number;
   itemIndex: number;
-  item: ListItemType;
+  item: ItemEntity;
 };
 
 export type DraggableData = ListDraggableData | ListItemDraggableData;

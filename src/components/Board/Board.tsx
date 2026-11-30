@@ -3,12 +3,12 @@ import { type ReactNode } from "react";
 import BoardLists from "@/components/Board/components/BoardLists/BoardLists.tsx";
 import BoardToolbar from "@/components/Board/components/BoardToolbar/BoardToolbar.tsx";
 
-import type { BoardType } from "@/types/board.ts";
+import type { BoardEntity } from "@/entities/board.ts";
 
 import styles from "./Board.module.css";
 
 type Props = {
-  board: BoardType;
+  board: BoardEntity;
 };
 
 export default function Board({ board }: Props): ReactNode {
