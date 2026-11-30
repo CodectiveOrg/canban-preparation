@@ -4,9 +4,9 @@ import { NavLink } from "react-router";
 
 import clsx from "clsx";
 
-import { useSidebarStore } from "@/stores/sidebar-store.ts";
-
 import type { BoardColor } from "@/entities/board.ts";
+
+import { useSidebarStore } from "@/stores/sidebar-store.ts";
 
 import styles from "./SidebarItem.module.css";
 

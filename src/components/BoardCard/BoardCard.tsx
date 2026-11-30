@@ -6,13 +6,13 @@ import clsx from "clsx";
 
 import IconButton from "@/components/IconButton/IconButton.tsx";
 
+import type { BoardEntity } from "@/entities/board.ts";
+
 import MingcuteEdit2Line from "@/icons/MingcuteEdit2Line.tsx";
 
 import BoardModal from "@/modals/BoardModal/BoardModal.tsx";
 
 import { useModalStore } from "@/stores/modal-store.ts";
-
-import type { BoardEntity } from "@/entities/board.ts";
 
 import styles from "./BoardCard.module.css";
 

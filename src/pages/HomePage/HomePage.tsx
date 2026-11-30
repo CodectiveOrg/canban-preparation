@@ -13,6 +13,8 @@ import { useApi } from "@/hooks/useApi.ts";
 
 import BoardModal from "@/modals/BoardModal/BoardModal.tsx";
 
+import EmptyMessage from "@/pages/HomePage/components/EmptyMessage/EmptyMessage.tsx";
+
 import { useModalStore } from "@/stores/modal-store.ts";
 
 import styles from "./HomePage.module.css";
@@ -36,6 +38,10 @@ export default function HomePage(): ReactNode {
   if (isError) {
     toast.error(error.message, { toastId: "get-all-boards-api-error" });
     return <ApiError error={error.error} message={error.message} />;
+  }
+
+  if (response.result.length === 0) {
+    return <EmptyMessage />;
   }
 
   return (

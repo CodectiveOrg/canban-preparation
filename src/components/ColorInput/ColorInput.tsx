@@ -2,9 +2,9 @@ import { type ComponentProps, type ReactNode, useId, useState } from "react";
 
 import clsx from "clsx";
 
-import MingcuteCheckFill from "@/icons/MingcuteCheckFill.tsx";
-
 import { BOARD_COLORS, type BoardColor } from "@/entities/board.ts";
+
+import MingcuteCheckFill from "@/icons/MingcuteCheckFill.tsx";
 
 import styles from "./ColorInput.module.css";
 

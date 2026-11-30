@@ -89,7 +89,9 @@ export default function SidebarGroups(): ReactNode {
     },
   ];
 
-  return groups.map((group, groupIndex) => (
+  const visibleGroups = groups.filter((group) => group.items.length > 0);
+
+  return visibleGroups.map((group, groupIndex) => (
     <div
       key={groupIndex}
       className={clsx(styles.group, isCollapsed && styles.collapsed)}
